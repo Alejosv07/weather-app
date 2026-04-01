@@ -1,1 +1,14 @@
-<app-sidebar></app-sidebar>
+<div class="flex-1">
+  @if (dScreen.isMobile()) {
+    <app-header-dashboard-mobil class="md:hidden"></app-header-dashboard-mobil>
+    <app-card-current-weather-mobil class="md:hidden"></app-card-current-weather-mobil>
+    <app-card-forecast-mobil class="md:hidden"></app-card-forecast-mobil>
+    <app-card-stats-mobil class="md:hidden mb-4"></app-card-stats-mobil>
+    <app-map-base class="py-8"></app-map-base>
+  }@else {
+    <app-header-dashboard class="hidden md:block"></app-header-dashboard>
+    <app-card-current-weather class="hidden md:block"></app-card-current-weather>
+    <app-card-forecast class="hidden md:block"></app-card-forecast>
+    <app-card-stats class="hidden md:block"></app-card-stats>
+  }
+</div>

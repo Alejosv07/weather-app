@@ -1,0 +1,75 @@
+<!-- Additional Details Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <section class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+    <h4 class="text-lg font-bold mb-4">Moon Phase</h4>
+
+    <div class="flex items-center gap-6">
+
+      <div
+        class="w-24 h-24 rounded-full bg-slate-900 dark:bg-slate-800 flex items-center justify-center border-4 border-slate-200 dark:border-slate-700">
+
+        <span class="material-symbols-outlined text-4xl text-slate-100">
+          {{ moon?.icon }}
+        </span>
+
+      </div>
+
+      <div>
+        <p class="text-2xl font-bold">
+          {{ moon?.name }}
+        </p>
+
+        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+          Illumination: {{ moon?.illumination }}%
+        </p>
+
+        <p class="text-slate-500 dark:text-slate-400 text-sm">
+          Lunar cycle dynamic
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  @let aqi = air();
+  <section
+    class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden relative">
+
+    <div class="relative z-10">
+      <h4 class="text-lg font-bold mb-4">Air Quality Index</h4>
+
+      <div class="flex items-center gap-3">
+
+        <!-- VALOR -->
+        <span class="text-4xl font-black" [ngClass]="weatherService.getAQIColor(aqi || 0)">
+          {{ air() ?? '--' }}
+        </span>
+
+        <!-- LABEL -->
+        <div class="px-3 py-1 rounded-full text-sm font-bold" [ngClass]="{
+          'bg-green-100 text-green-700': (air() ?? 0) <= 20,
+          'bg-lime-100 text-lime-700': (air() ?? 0) <= 40 && (air() ?? 0) > 20,
+          'bg-yellow-100 text-yellow-700': (air() ?? 0) <= 60 && (air() ?? 0) > 40,
+          'bg-orange-100 text-orange-700': (air() ?? 0) <= 80 && (air() ?? 0) > 60,
+          'bg-red-100 text-red-700': (air() ?? 0) > 80
+        }">
+
+          {{ weatherService.getAQILabel(air() ?? 0) }}
+
+        </div>
+      </div>
+
+      <!-- DESCRIPCIÓN -->
+      <p class="text-slate-500 dark:text-slate-400 text-sm mt-3">
+        @if (aqi === null) {
+        Loading air quality...
+        } @else if (aqi <= 20) { Air quality is excellent with little or no risk. } @else if (aqi <=40) { Air quality is
+          acceptable. } @else if (aqi <=60) { Moderate air quality. Sensitive people should take care. } @else { Air
+          quality is unhealthy. Limit outdoor activity. } </p>
+
+    </div>
+
+    <div class="absolute -right-4 -bottom-4 w-32 h-32 bg-green-500/10 rounded-full blur-2xl"></div>
+
+  </section>
+</div>

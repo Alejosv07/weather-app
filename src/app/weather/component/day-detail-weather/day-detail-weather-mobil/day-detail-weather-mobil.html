@@ -1,0 +1,32 @@
+<div class="px-4 pb-24">
+  <h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-[-0.015em] mb-4">
+    7-Day Forecast
+  </h3>
+
+  <div class="flex flex-col gap-2">
+    @for (day of detailed(); track day.date; let i = $index) {
+      <div class="flex flex-wrap items-center justify-center bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700">
+
+        <p class="w-20 font-medium text-slate-900 dark:text-slate-100">
+          {{ i === 0 ? 'Tomorrow' : (weatherService.formatDay(day.date)) }}
+        </p>
+
+        <div class="flex items-center gap-2 flex-1 justify-center">
+          <span class="material-symbols-outlined text-primary"
+                [ngClass]="weatherService.getIconColor(day.code)">
+            {{ weatherService.getWeatherIcon(day.code, day.max) }}
+          </span>
+          <p class="text-sm text-slate-500 dark:text-slate-400 truncate max-w-[80px]">
+            {{ weatherService.getWeatherDescription(day.code) }}
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 w-20 justify-end">
+          <p class="font-bold text-slate-900 dark:text-slate-100">{{ day.max }}°</p>
+          <p class="text-slate-400 text-sm">{{ day.min }}°</p>
+        </div>
+
+      </div>
+    }
+  </div>
+</div>

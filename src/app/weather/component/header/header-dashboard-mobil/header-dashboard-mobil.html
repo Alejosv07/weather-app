@@ -1,0 +1,13 @@
+<header
+  class="md:hidden flex flex-col items-center bg-background-light dark:bg-background-dark py-4 justify-between sticky top-0 z-10 gap-2">
+  <div class="flex flex-col items-center flex-1 gap-1">
+    <div class="flex items-center gap-1">
+      <h2 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight line-clamp-2">
+        {{weatherService.displayName()}}</h2>
+    </div>
+    <p class="text-slate-500 dark:text-slate-400 text-xs">{{timeService.dateNow()}}</p>
+  </div>
+  <div class="flex w-full items-center justify-end">
+    <app-search-input class="w-full"></app-search-input>
+  </div>
+</header>

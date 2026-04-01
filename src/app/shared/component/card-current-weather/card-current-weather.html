@@ -1,0 +1,47 @@
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+  <div
+    class="lg:col-span-2 glass-card rounded-xl p-8 flex flex-col md:flex-row justify-between items-center relative overflow-hidden group">
+    <div class="absolute -right-8 -top-8 size-64 bg-primary/10 rounded-full blur-3xl"></div>
+    <div class="relative z-10 text-center md:text-left">
+      <p class="text-primary font-bold uppercase tracking-widest text-sm mb-2">Current Weather</p>
+      <h3 class="text-7xl font-black mb-1">{{weather()?.current?.temperature_2m}}°C</h3>
+      <p class="text-xl text-slate-600 dark:text-slate-400 font-semibold mb-6">
+        @if (weather()) {
+        {{ weatherService.getWeatherDescription(weather()?.current!.weathercode) }}
+        }
+      </p>
+      <div class="flex gap-4">
+        <div class="bg-white/50 dark:bg-slate-800/50 px-4 py-2 rounded-lg flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">air</span>
+          <span class="font-bold">{{weather()?.current?.wind_speed_10m}} km/h</span>
+        </div>
+        <div class="bg-white/50 dark:bg-slate-800/50 px-4 py-2 rounded-lg flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary">humidity_percentage</span>
+          <span class="font-bold">{{weather()?.current?.relative_humidity_2m}}%</span>
+        </div>
+      </div>
+    </div>
+    <div class="relative z-10 mt-8 md:mt-0">
+      <span
+        class="material-symbols-outlined text-[160px] leading-none text-primary/80 drop-shadow-xl">{{weatherService.getWeatherIcon(weather()?.current!.weathercode,weather()?.current!.temperature_2m)}}</span>
+    </div>
+  </div>
+
+
+
+  <div class="glass-card rounded-xl p-6 relative">
+    <h4 class="font-bold text-lg mb-4">Location Map </h4>
+    <app-map-base class="w-full h-40 block relative"></app-map-base>
+    <div class="mt-4 flex items-center justify-between">
+      <div>
+        <p class="text-xs text-slate-500 uppercase font-bold tracking-tighter">Local Time</p>
+        <p class="font-bold">{{weatherService.getFormatDate(weather()?.current!.time)}}</p>
+      </div>
+      <a routerLink="/weather/map"
+        class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors">
+        Map
+      </a>
+    </div>
+  </div>
+
+</section>

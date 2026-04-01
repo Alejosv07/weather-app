@@ -1,0 +1,72 @@
+<!-- Legend Card -->
+<div class="absolute z-10 bottom-22 md:bottom-6 left-6 w-[17rem] md:w-80">
+  <div
+    class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-2xl p-5 shadow-2xl border border-slate-200 dark:border-slate-700">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Map Legend</h3>
+      <button class="text-primary text-xs font-bold">{{layer() | titlecase}}</button>
+    </div>
+    <div class="space-y-4">
+
+      @if (layer() === 'precipitation') {
+
+      <div>
+        <p class="text-xs font-semibold">Rain Probability</p>
+        <p class="text-lg font-bold">{{ rainProbability() }}%</p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold">Condition</p>
+        <p class="text-sm text-slate-500">
+          {{ rainProbability() > 50 ? 'Likely Rain' : 'Low Chance' }}
+        </p>
+      </div>
+
+      }
+
+      @else if (layer() === 'temperature') {
+
+      <div>
+        <p class="text-xs font-semibold">Temperature</p>
+        <p class="text-lg font-bold">
+          {{ current()?.temperature_2m }}°C
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold">Feels Like</p>
+        <p class="text-sm text-slate-500">
+          {{ current()?.apparent_temperature }}°C
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold">Status</p>
+        <p class="text-sm text-slate-500">
+          {{ tempLabel(current()?.temperature_2m || 0) }}
+        </p>
+      </div>
+
+      }
+
+      @else if (layer() === 'wind') {
+
+      <div>
+        <p class="text-xs font-semibold">Wind Speed</p>
+        <p class="text-lg font-bold">
+          {{ current()?.wind_speed_10m }} km/h
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold">Condition</p>
+        <p class="text-sm text-slate-500">
+          {{ windLabel(current()?.wind_speed_10m || 0) }}
+        </p>
+      </div>
+
+      }
+
+    </div>
+  </div>
+</div>

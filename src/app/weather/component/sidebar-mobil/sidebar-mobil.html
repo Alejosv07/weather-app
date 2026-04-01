@@ -1,0 +1,15 @@
+<div
+  class="md:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 pb-safe-area-inset-bottom pt-2 text-slate-500 dark:text-slate-400 flex justify-around items-center shadow-2xl z-50">
+  <a routerLink="dashboard" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-primary font-semibold" class="flex flex-col items-center gap-1 py-2">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+    <span class="text-[10px] font-bold">Dashboard</span>
+  </a>
+  <a routerLink="forecast" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-primary  font-semibold" class="flex flex-col items-center gap-1 py-2">
+    <span class="material-symbols-outlined">calendar_month</span>
+    <span class="text-[10px] font-medium">Forecast</span>
+  </a>
+  <a routerLink="map" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="text-primary  font-semibold" class="flex flex-col items-center gap-1 py-2">
+    <span class="material-symbols-outlined">map</span>
+    <span class="text-[10px] font-medium">Maps</span>
+  </a>
+</div>

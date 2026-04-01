@@ -1,0 +1,49 @@
+<h3 class="text-xl font-bold pt-8">Detailed Metrics</h3>
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+  <div class="glass-card rounded-xl p-6">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="size-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400">
+        <span class="material-symbols-outlined">wb_twilight</span>
+      </div>
+      <h4 class="font-bold">UV Index</h4>
+    </div>
+    <p class="text-3xl font-black mb-1">{{weather()?.current!.uv_index}} {{weatherService.getUVLabel(weather()?.current!.uv_index)}}</p>
+    <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+      <div class="h-full bg-orange-500 w-[40%]"></div>
+    </div>
+  </div>
+  <div class="glass-card rounded-xl p-6">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+        <span class="material-symbols-outlined">visibility</span>
+      </div>
+      <h4 class="font-bold">Visibility</h4>
+    </div>
+    <p class="text-3xl font-black mb-1">{{weatherService.getVisibilityKm(weather()?.current!.visibility)}}</p>
+    <p class="text-sm text-emerald-500 font-medium">{{weatherService.getVisibilityLabel(weather()?.current!.visibility)}}</p>
+  </div>
+  <div class="glass-card rounded-xl p-6">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="size-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+        <span class="material-symbols-outlined">compress</span>
+      </div>
+      <h4 class="font-bold">Pressure</h4>
+    </div>
+    <p class="text-3xl font-black mb-1">{{weather()?.current!.pressure_msl}} hPa</p>
+    <p class="text-sm text-slate-500 font-medium">{{weatherService.getPressureLabel(weather()?.current!.pressure_msl)}}</p>
+  </div>
+  <div class="glass-card rounded-xl p-6">
+    <div class="flex items-center gap-3 mb-4">
+      <div
+        class="size-10 rounded-lg bg-cyan-100 dark:bg-cyan-900/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
+        <span class="material-symbols-outlined">device_thermostat</span>
+      </div>
+      <h4 class="font-bold">Feels Like</h4>
+    </div>
+    <p class="text-3xl font-black mb-1">{{weather()?.current?.apparent_temperature}}°C</p>
+    <p class="text-sm text-slate-500 font-medium">{{weatherService.getFeelsLikeLabel(weather()?.current!.temperature_2m,weather()?.current!.apparent_temperature,weather()?.current!.relative_humidity_2m)}}</p>
+  </div>
+</section>

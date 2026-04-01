@@ -1,0 +1,40 @@
+<section>
+  <div class="flex items-center justify-between mb-6">
+    <h3 class="text-xl font-bold">5-Day Forecast</h3>
+    <a routerLink="/weather/forecast" class="cursor-pointer text-sm font-bold text-primary flex items-center gap-1">
+      View Forecast <span class="material-symbols-outlined text-sm">chevron_right</span>
+    </a>
+  </div>
+<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+
+  @for (day of weatherService.getforecast(); track day.date; let i = $index) {
+
+    <div
+      class="glass-card rounded-xl p-5 text-center flex flex-col items-center hover:translate-y-[-4px] transition-transform cursor-pointer"
+      [class.border-b-4]="i === 0"
+      [class.border-b-primary]="i === 0"
+    >
+
+      <p class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-3">
+        {{ i === 0 ? 'Tomorrow' : weatherService.formatDay(day.date) }}
+      </p>
+
+      <span class="material-symbols-outlined text-4xl mb-3"
+        [ngClass]="weatherService.getIconColor(day.code)">
+        {{ weatherService.getWeatherIcon(day.code, day.max) }}
+      </span>
+
+      <p class="text-2xl font-black">
+        {{ day.max }}°C
+      </p>
+
+      <p class="text-xs text-slate-500 font-medium">
+        {{ weatherService.getWeatherDescription(day.code) }}
+      </p>
+
+    </div>
+
+  }
+
+</div>
+</section>

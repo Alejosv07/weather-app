@@ -1,0 +1,15 @@
+<!-- Top Controls -->
+<header class="absolute top-0 left-0 right-0 z-10 p-6 flex items-center justify-between pointer-events-none">
+  <div class="flex items-center gap-3 pointer-events-auto">
+    <div class="">
+      <app-search-input></app-search-input>
+    </div>
+  </div>
+  <div class="flex items-center gap-2 pointer-events-auto">
+    <button (click)="shareMap()"
+      class="h-10 px-4 bg-primary text-white rounded-xl shadow-lg flex items-center gap-2 text-sm font-bold hover:opacity-90 transition-opacity">
+      <span class="material-symbols-outlined text-xl">share</span>
+      Share Map
+    </button>
+  </div>
+</header>

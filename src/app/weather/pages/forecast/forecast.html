@@ -1,0 +1,13 @@
+  @if (dScreen.isMobile()) {
+    <app-header-dashboard-mobil class="md:hidden"></app-header-dashboard-mobil>
+    <app-card-current-mobil></app-card-current-mobil>
+    <app-day-detail-weather-mobil></app-day-detail-weather-mobil>
+  }@else {
+    <app-header-forecast></app-header-forecast>
+    <div class="p-8 max-w-7xl mx-auto space-y-8">
+      <app-chart-weather></app-chart-weather>
+      <app-day-detail-weather></app-day-detail-weather>
+      <app-day-card-detail-weather></app-day-card-detail-weather>
+    </div>
+  }
+

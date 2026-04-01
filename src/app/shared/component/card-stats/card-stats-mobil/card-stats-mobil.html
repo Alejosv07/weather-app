@@ -1,0 +1,67 @@
+<h3 class="text-slate-900 dark:text-slate-100 text-lg font-bold leading-tight tracking-tight mb-4 px-2 pt-8">
+  Detailed Metrics
+</h3>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pb-8">
+
+  <div
+    class="flex flex-col p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="material-symbols-outlined text-primary text-xl">wb_sunny</span>
+      <p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">UV Index</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">
+      {{weather()?.current!.uv_index}}
+    </p>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+      {{weatherService.getUVLabel(weather()?.current!.uv_index)}}
+    </p>
+    <div class="w-full bg-slate-200 dark:bg-slate-700 h-1 rounded-full mt-3">
+      <div class="bg-primary h-1 rounded-full" [style.width.%]="(weather()?.current!.uv_index || 0) * 8.3"></div>
+    </div>
+  </div>
+
+  <div
+    class="flex flex-col p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="material-symbols-outlined text-primary text-xl">visibility</span>
+      <p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Visibility</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">
+      {{weatherService.getVisibilityKm(weather()?.current!.visibility)}}
+    </p>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+      {{weatherService.getVisibilityLabel(weather()?.current!.visibility)}}
+    </p>
+  </div>
+
+  <div
+    class="flex flex-col p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="material-symbols-outlined text-primary text-xl">compress</span>
+      <p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Pressure</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">
+      {{weather()?.current!.pressure_msl}} hPa
+    </p>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">
+      {{weatherService.getPressureLabel(weather()?.current!.pressure_msl)}}
+    </p>
+  </div>
+
+  <div
+    class="flex flex-col p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="material-symbols-outlined text-primary text-xl">thermostat</span>
+      <p class="text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Feels Like</p>
+    </div>
+    <p class="text-slate-900 dark:text-slate-100 text-2xl font-bold">
+      {{weather()?.current?.apparent_temperature}}°
+    </p>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1 truncate">
+      {{weatherService.getFeelsLikeLabel(weather()?.current!.temperature_2m, weather()?.current!.apparent_temperature,
+      weather()?.current!.relative_humidity_2m)}}
+    </p>
+  </div>
+
+</div>

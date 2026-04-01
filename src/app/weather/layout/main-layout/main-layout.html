@@ -1,0 +1,15 @@
+<div class="flex h-screen relative overflow-hidden">
+  @if (weatherService.loading()) {
+  <app-loading class="w-full flex justify-center items-center absolute h-full bg-white z-50"
+    text="Actualizando clima..."></app-loading>
+  }
+  @if (dScreen.isMobile()) {
+    <app-sidebar-mobil></app-sidebar-mobil>
+  }@else {
+    <app-sidebar></app-sidebar>
+  }
+  <main class="flex-1 relative overflow-y-auto bg-background-light dark:bg-background-dark" [ngClass]="layoutClass">
+
+    <router-outlet />
+  </main>
+</div>
