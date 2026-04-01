@@ -1,59 +1,110 @@
-# Arweather
+# 🌦️ AR Weather
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+**AR Weather** is a modern, interactive weather application that provides real-time data, forecasts, air quality insights, and dynamic map layers.
 
-## Development server
+Built with a focus on performance, clean UI, and real-world usability.
 
-To start a local development server, run:
+---
+
+## 🚀 Features
+
+* 🌡️ Real-time weather data (temperature, humidity, pressure)
+* 🌧️ Precipitation probability & forecasts
+* 💨 Wind speed and conditions
+* 🌍 Interactive map (Leaflet)
+* 🧭 Click anywhere to get weather data
+* 🧪 Air Quality Index (AQI)
+* 📅 Daily & hourly forecast
+* 🎨 Modern UI (Glassmorphism + Tailwind)
+* ⚡ Reactive state using Angular Signals
+
+---
+
+## 🗺️ Map Layers
+
+Switch between different weather layers:
+
+* 🌧️ **Precipitation**
+* 🌡️ **Temperature**
+* 💨 **Wind**
+
+Powered by Open-Meteo tile layers (no API key required 🔥)
+
+---
+
+## 🛠️ Tech Stack
+
+* **Angular (Standalone Components)**
+* **TypeScript**
+* **Leaflet**
+* **TailwindCSS**
+* **Open-Meteo API**
+* **Signals (Reactive State)**
+
+---
+
+## 📦 Installation
 
 ```bash
+git clone https://github.com/your-username/ar-weather.git
+cd ar-weather
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🌐 Live Demo
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+👉 https://alejosv07.github.io/weather-app/weather/dashboard
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 📸 Preview
 
-```bash
-ng generate --help
-```
+![AR Weather Preview](https://github.com/Alejosv07/weather-app/blob/main/preview.png)
 
-## Building
+---
 
-To build the project run:
+## ⚙️ Environment
 
-```bash
-ng build
-```
+No API keys required.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Data sources:
 
-## Running unit tests
+* Open-Meteo (Weather + Air Quality)
+* OpenStreetMap (Map tiles)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+---
 
-```bash
-ng test
-```
+## 🧠 Architecture
 
-## Running end-to-end tests
+* `WeatherService` → Handles API + state
+* `MapService` → Controls Leaflet map + layers
+* `MapBaseComponent` → Reusable map component
+* UI components → Modular & reactive
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## ✨ Future Improvements
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+* 📍 GPS location detection
+* 📱 PWA (installable app)
+* 🌙 Dark mode enhancements
+* 📊 Charts (temperature / rain trends)
+* 🛰️ Radar animation
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 👨‍💻 Author
+
+**Alejandro Romero**
+
+* 💼 Software Engineer
+* 🌎 El Salvador
+
+---
+
+## 📄 License
+
+MIT License
